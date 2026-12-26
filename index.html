@@ -1,0 +1,1290 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>153 Days With You</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #e8f4ff;
+  --muted: #a9bfd8;
+  --blue: #bcd9f5;
+  --x: 0px;
+  --y: 0px;
+}
+
+body {
+  margin: 0;
+  background: #0b172b;
+  color: var(--ink);
+  font: 15px 'DM Sans',sans-serif;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+
+button,a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 78%,#334e74 0%,#152842 40%,#080f20 85%);
+  z-index: -2;
+}
+
+.dust {
+  position: absolute;
+  inset: -30px;
+  transform: translate(var(--x),var(--y));
+  transition: transform .35s;
+}
+
+.dust i {
+  position: absolute;
+  background: #e5f2ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #b9d9ff;
+  animation: twinkle 4s infinite alternate;
+}
+
+.mist {
+  position: absolute;
+  width: 120%;
+  height: 35%;
+  left: -10%;
+  bottom: 0;
+  background: radial-gradient(ellipse,#a5c9f54a,transparent 65%);
+  filter: blur(35px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.mist:nth-child(2) {
+  bottom: 20%;
+  left: 25%;
+  opacity: .4;
+  animation-delay: -8s;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-12%) translateY(-8%);
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: .2;
+  }
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(20px,5vw,65px);
+  z-index: 5;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+header button {
+  pointer-events: auto;
+}
+
+.view {
+  display: none;
+  min-height: 100svh;
+  padding: 95px 24px 55px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 18px;
+}
+
+.view.active {
+  display: flex;
+  animation: appear .8s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+h1,h2 {
+  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-weight: 500;
+  line-height: .98;
+  margin: 0;
+  letter-spacing: -.035em;
+}
+
+h1 {
+  font-size: clamp(55px,9vw,110px);
+}
+
+h2 {
+  font-size: clamp(42px,6vw,76px);
+}
+
+em {
+  font-weight: 500;
+  color: #bfd9f7;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+  max-width: 620px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: #a9c6e8;
+  text-transform: uppercase;
+}
+
+.pill {
+  border: 1px solid #bcd9f54a;
+  background: #bcd9f510;
+  border-radius: 99px;
+  padding: 12px 22px;
+  backdrop-filter: blur(12px);
+  transition: .25s;
+}
+
+.pill:hover {
+  background: #bcd9f533;
+  transform: translateY(-2px);
+}
+
+.moon-wrap {
+  width: 260px;
+  height: 260px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 10px;
+  perspective: 800px;
+}
+
+.moon-wrap:before,.moon-wrap:after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #bcd9f52b;
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateZ(-28deg);
+  pointer-events: none;
+}
+
+.moon-wrap:after {
+  inset: -12px;
+  transform: rotateX(70deg) rotateZ(35deg);
+}
+
+.moon {
+  width: 190px;
+  height: 190px;
+  border: 0;
+  border-radius: 50%;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  background: radial-gradient(circle at 29% 24%,#fff 0%,#dcecff 18%,#9bbce0 46%,#45658e 76%,#172d4c 98%);
+  box-shadow: inset -18px -14px 38px #08152c88,inset 5px 4px 20px #fff9,0 0 35px #b4d8ff66,0 0 100px #7aa7e54d;
+  animation: float 6s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.moon:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 27% 43%,#6685a440 0 8%,transparent 10%),radial-gradient(ellipse at 48% 65%,#48658a30 0 13%,transparent 15%),radial-gradient(ellipse at 68% 28%,#607c9a35 0 9%,transparent 11%),radial-gradient(ellipse at 32% 78%,#6685a440 0 6%,transparent 8%);
+  filter: blur(3px);
+}
+
+.moon:after {
+  content: '✧';
+  position: absolute;
+  top: 29%;
+  left: 31%;
+  color: #fff;
+  font-size: 48px;
+  text-shadow: 0 0 22px white;
+}
+
+.moon-wrap svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.holding .moon {
+  animation: none;
+  filter: brightness(1.2);
+}
+
+.map {
+  width: min(620px,100%);
+  height: 390px;
+  position: relative;
+  perspective: 900px;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.node {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  border: 0;
+  background: none;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: .07em;
+}
+
+.node b {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%,#f5fbff,#95b8dc 35%,#385879 80%);
+  box-shadow: 0 0 30px #8ab9eb77,inset -5px -7px 12px #16304e88;
+  color: white;
+  font-size: 22px;
+  transition: .3s;
+}
+
+.node:hover b,.node.done b {
+  box-shadow: 0 0 35px #d4ecff;
+  transform: scale(1.15);
+}
+
+.glass {
+  background: linear-gradient(140deg,#d9edff20,#8fb6e008);
+  border: 1px solid #d9edff38;
+  box-shadow: 0 22px 50px #030b1b55,inset 0 1px 0 #fff2;
+  border-radius: 22px;
+  backdrop-filter: blur(12px);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+  width: min(850px,100%);
+  perspective: 1000px;
+  margin: 20px 0;
+}
+
+.photo {
+  padding: 8px;
+  min-width: 0;
+  transform: rotateY(-7deg) rotateZ(var(--tilt));
+  transition: .35s;
+  overflow: hidden;
+}
+
+.photo:hover {
+  transform: translateY(-9px) rotateY(0);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 13px;
+  display: block;
+  background: linear-gradient(135deg,#314c6d,#9ab9d4);
+  color: #fff;
+  font-size: 12px;
+}
+
+.photo span {
+  display: block;
+  font-size: 11px;
+  padding: 8px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #07101de0;
+  backdrop-filter: blur(15px);
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 15px;
+  padding: 24px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal img {
+  max-width: 90vw;
+  max-height: 72svh;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+.board {
+  width: min(500px,100%);
+  aspect-ratio: 1.15;
+  position: relative;
+  touch-action: none;
+}
+
+.board svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  color: #9bb9dd;
+  text-shadow: 0 0 12px #adcfff;
+  touch-action: none;
+}
+
+.star.next {
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+.star.lit {
+  color: white;
+  text-shadow: 0 0 16px white,0 0 30px #9ccaff;
+}
+
+@keyframes pulse {
+  50% {
+    filter: brightness(1.7);
+    transform: translate(-50%,-50%) scale(1.2);
+  }
+}
+
+.capsule {
+  width: 220px;
+  height: 150px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 42px;
+  box-shadow: 0 22px 55px #030b1b88,inset 0 0 35px #bcd9f522;
+  transform: perspective(500px) rotateX(12deg);
+  transition: .5s;
+}
+
+.capsule.open {
+  transform: perspective(500px) rotateX(0) translateY(-8px);
+}
+
+.note {
+  display: none;
+  padding: 26px;
+  text-align: left;
+  max-width: 600px;
+}
+
+.note.open {
+  display: block;
+  animation: appear .7s both;
+}
+
+.disc {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle,#273e5b 0 2px,#152840 3px 5px);
+  box-shadow: 0 0 30px #adcfff44;
+  display: grid;
+  place-items: center;
+  animation: spin 12s linear infinite;
+}
+
+.disc:before {
+  content: '♡';
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #bcd9f5;
+  color: #29445f;
+  font-size: 27px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.songs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+iframe {
+  width: min(440px,100%);
+  border: 0;
+  border-radius: 15px;
+}
+
+textarea {
+  width: min(420px,100%);
+  padding: 16px;
+  border: 1px solid #bcd9f54a;
+  border-radius: 16px;
+  background: #bcd9f510;
+  color: white;
+  font: inherit;
+  resize: vertical;
+}
+
+.shoot {
+  position: fixed;
+  top: 25%;
+  left: 10%;
+  font-size: 36px;
+  color: white;
+  text-shadow: 0 0 25px white;
+  animation: shoot 1.4s forwards;
+  pointer-events: none;
+}
+
+@keyframes shoot {
+  to {
+    transform: translate(80vw,-25vh) scale(.2);
+    opacity: 0;
+  }
+}
+
+.small {
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width:600px) {
+  .gallery {
+    grid-template-columns: repeat(2,1fr);
+    gap: 12px;
+  }
+  .map {
+    height: 330px;
+  }
+  .node b {
+    width: 44px;
+    height: 44px;
+  }
+  .node {
+    font-size: 10px;
+  }
+  .moon-wrap {
+    scale: .9;
+    margin: -5px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.eclipse-stage {
+  position: relative;
+  width: min(84vw,440px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  touch-action: none;
+  background: radial-gradient(ellipse at center,#6d9aca24,transparent 68%);
+  overflow: hidden;
+}
+
+.eclipse-orbit {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid #cbe4ff28;
+  border-radius: 50%;
+  transform: rotate(-28deg) scaleY(.55);
+  box-shadow: 0 0 30px #accfff13;
+}
+
+.eclipse-sun,.eclipse-corona {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+}
+
+.eclipse-sun {
+  background: radial-gradient(circle at 40% 35%,#fff,#e5f3ff 65%,#a9d0ff);
+  box-shadow: 0 0 22px #eaf6ff,0 0 65px #9ecaff88,0 0 120px #9ecaff44;
+}
+
+.eclipse-corona {
+  width: 63%;
+  background: repeating-conic-gradient(from 0deg,transparent 0deg,#c8e4ff55 3deg,transparent 8deg);
+  mask-image: radial-gradient(circle,transparent 32%,#000 42%,transparent 70%);
+  opacity: 0;
+  transition: opacity 1.2s;
+  animation: coronaSpin 55s linear infinite;
+}
+
+@keyframes coronaSpin {
+  to {
+    transform: translate(-50%,-50%) rotate(360deg);
+  }
+}
+
+#eclipseMoon {
+  position: absolute;
+  left: 19%;
+  top: 72%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  border: 1px solid #9bb4d56b;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(circle at 31% 28%,#415a773c 0 9%,transparent 10%),radial-gradient(circle at 66% 59%,#111b3055 0 13%,transparent 14%),radial-gradient(circle at 23% 65%,#111b3055 0 7%,transparent 8%),radial-gradient(circle at 70% 22%,#111b3055 0 5%,transparent 6%),radial-gradient(circle at 26% 22%,#849fbe,#405777 38%,#152237 73%,#080e1c);
+  box-shadow: inset -10px -8px 22px #03071099,0 12px 30px #0006;
+  z-index: 2;
+}
+
+#eclipseMoon:active {
+  cursor: grabbing;
+}
+
+.eclipse-stage.aligned #eclipseMoon {
+  background: #080f20;
+  border-color: #f2f9ff;
+  box-shadow: 0 0 14px #fff,0 0 35px #c5e3ff;
+  transition: left .4s,top .4s,background .8s,box-shadow .8s;
+  cursor: default;
+}
+
+.eclipse-stage.aligned .eclipse-corona {
+  opacity: 1;
+}
+
+.eclipse-stage.aligned .eclipse-sun {
+  animation: eclipseGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes eclipseGlow {
+  to {
+    box-shadow: 0 0 30px #fff,0 0 95px #bcd9f5aa,0 0 140px #9ecaff66;
+  }
+}
+
+#eclipseMessage:not([hidden]) {
+  animation: appear 1.3s both;
+}
+
+#eclipseMessage h2 {
+  font-size: clamp(1.7rem,5vw,2.8rem);
+}
+
+
+/* ==============================
+   Layout refinements
+   ============================== */
+
+/* Keep the brand on the left, with Back in the top-right corner. */
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+}
+
+header > span:first-child {
+  grid-column: 1;
+  justify-self: start;
+}
+
+header > span:last-child {
+  grid-column: 2;
+  justify-self: center;
+  white-space: nowrap;
+}
+
+#back {
+  grid-column: 3;
+  justify-self: end;
+  margin: 0;
+}
+
+/* A clearer glass envelope for the sweet note. */
+.capsule {
+  width: min(280px, 76vw);
+  height: 180px;
+  margin-top: 10px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #d9edff70;
+  border-radius: 17px;
+  background:
+    linear-gradient(145deg, #d9edff35, #8fb6e01c 55%, #d9edff2b);
+  box-shadow:
+    0 24px 55px #030b1b88,
+    inset 0 1px 0 #ffffff45,
+    inset 0 -18px 35px #bcd9f51c,
+    0 0 32px #9fcaff24;
+  backdrop-filter: blur(16px);
+  transform: perspective(650px) rotateX(8deg);
+  transition: transform .5s, box-shadow .5s, background .5s;
+  color: #edf7ff;
+  font-size: 40px;
+  text-shadow: 0 0 18px #d8edffb0;
+}
+
+/* Envelope flap */
+.capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66%;
+  z-index: -1;
+  background: linear-gradient(145deg, #e6f3ff38, #9fc4eb24);
+  clip-path: polygon(0 0, 100% 0, 50% 78%);
+  border-bottom: 1px solid #e4f2ff65;
+  filter: drop-shadow(0 3px 5px #08152c55);
+}
+
+/* Folded lower envelope edges */
+.capsule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(33deg, transparent 49.5%, #e5f2ff50 50%, transparent 50.7%),
+    linear-gradient(-33deg, transparent 49.5%, #e5f2ff50 50%, transparent 50.7%),
+    linear-gradient(180deg, transparent 48%, #d9edff0b 100%);
+}
+
+.capsule:hover {
+  transform: perspective(650px) rotateX(0) translateY(-5px);
+  box-shadow:
+    0 28px 65px #030b1b99,
+    inset 0 1px 0 #ffffff60,
+    inset 0 -18px 35px #bcd9f52a,
+    0 0 42px #9fcaff3b;
+}
+
+.capsule.open {
+  transform: perspective(650px) rotateX(0) translateY(-8px);
+  background: linear-gradient(145deg, #d9edff40, #8fb6e02b);
+}
+
+.capsule.open::before {
+  transform: rotateX(180deg);
+  transform-origin: top;
+  opacity: .25;
+  transition: transform .5s, opacity .5s;
+}
+
+/* Keep the closing message centered while its controls sit at bottom-right. */
+#eclipseMessage:not([hidden]) {
+  animation: appear 1.3s both;
+}
+
+.final-actions {
+  position: fixed;
+  top: 72px;
+  right: clamp(20px, 5vw, 65px);
+  z-index: 6;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100vw - 36px);
+}
+
+.final-actions .pill {
+  background: #bcd9f51c;
+  border-color: #c7e1ff70;
+  box-shadow: 0 8px 24px #030b1b45;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 18px;
+    grid-template-columns: 1fr auto;
+  }
+
+  header > span:last-child {
+    display: none;
+  }
+
+  #back {
+    grid-column: 2;
+  }
+
+  .capsule {
+    width: min(260px, 78vw);
+    height: 165px;
+  }
+
+  #eclipseMessage:not([hidden]) {
+    padding-bottom: 68px;
+    gap: 14px;
+  }
+
+  #eclipseMessage h2 {
+    line-height: 1.18;
+  }
+
+  #eclipseMessage p {
+    line-height: 1.8;
+  }
+
+  .final-actions {
+    top: 62px;
+    right: 18px;
+  }
+
+  .final-actions .pill {
+    padding: 7px 15px;
+    font-size: 10px;
+  }
+}
+
+
+/* Comfortable spacing for the letter and its paragraphs. */
+.note {
+  line-height: 1.9;
+}
+
+.note p {
+  line-height: 1.95;
+  margin-top: 18px !important;
+}
+
+.note h2 {
+  line-height: 1.1;
+}
+
+</style>
+</head>
+<body>
+
+  <div id="sky">
+    <div class="mist"></div>
+    <div class="mist"></div>
+    <div class="dust" id="dust"></div>
+  </div>
+
+  <header>
+    <span>By Gavren</span>
+    <button class="pill hidden" id="back">Back</button>
+    <span id="madeForYou">MADE FOR EVAN</span>
+  </header>
+
+  <section class="view active" id="opening">
+    <span class="eyebrow">A little something for you</span>
+    <h1>Under the <em>same moon.</em></h1>
+    <p>Made with all my heart, just for you.</p>
+
+    <div class="moon-wrap" id="moonWrap">
+      <svg viewBox="0 0 260 260">
+        <circle cx="130" cy="130" r="117" fill="none" stroke="#bcd9f52a"/>
+        <circle id="ring" cx="130" cy="130" r="117" fill="none" stroke="#e4f2ff" stroke-width="2.5" stroke-dasharray="735.13" stroke-dashoffset="735.13"/>
+      </svg>
+      <button class="moon" id="moon" aria-label="Hold the moon for three seconds to enter"></button>
+    </div>
+
+    <span id="holdText" class="eyebrow">Hold the moon to start</span>
+    <p class="small">Keep holding for 3 seconds.</p>
+  </section>
+
+  <section class="view" id="hub">
+    <span class="eyebrow">Just the two of us</span>
+    <h2>A little bit of <em>everything.</em></h2>
+    <p>There's something waiting for you in every star. Go check them out.</p>
+
+    <div class="map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M19 28 L53 12 L83 37 L68 78 L28 76 L19 28 M53 12 L68 78 M19 28 L83 37" stroke="#bcd9f54d" stroke-width=".25" fill="none" stroke-dasharray="1 1"/>
+      </svg>
+
+      <button class="node" data-go="moments" style="left:19%;top:28%"><b>✧</b>Moments</button>
+      <button class="node" data-go="constellation" style="left:53%;top:12%"><b>✦</b>Our Stars</button>
+      <button class="node" data-go="letter" style="left:83%;top:37%"><b>♡</b>A Letter</button>
+      <button class="node" data-go="sound" style="left:68%;top:78%"><b>♫</b>Our Songs</button>
+      <button class="node" data-go="forever" style="left:28%;top:76%"><b>◉</b>One More Thing</button>
+    </div>
+
+    <span class="eyebrow" id="progress">0 / 5 explored</span>
+  </section>
+
+  <section class="view" id="moments">
+    <span class="eyebrow">Our Journeys</span>
+    <h2>Some of my <em>favorite memories.</em></h2>
+    <p>Little moments with you that I'll always remember.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="view" id="constellation">
+    <span class="eyebrow">Our Stars</span>
+    <h2>Let's connect <em>the stars.</em></h2>
+    <p>Tap the stars in the right order and see what happens.</p>
+
+    <div class="board" id="board">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polyline id="lines" fill="none" stroke="#d9edff" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 3px #a5d4ff)"/>
+        <line id="trace" stroke="#bcd9f5" stroke-width=".4" stroke-dasharray="1 1" visibility="hidden"/>
+      </svg>
+    </div>
+
+    <p id="starMessage" aria-live="polite">0 / 9 stars connected</p>
+    <button class="pill" id="reset">Try again</button>
+  </section>
+
+  <section class="view" id="letter">
+    <span class="eyebrow">Sweet Note</span>
+    <h2>Just some words <em>for you.</em></h2>
+    <p>Something I've been wanting to tell you.</p>
+
+    <button class="capsule glass" id="capsule" aria-expanded="false">♡</button>
+    <span class="small" id="noteHint">Tap to open your letter</span>
+
+    <article class="note glass" id="note">
+      <span class="letter-flourish" aria-hidden="true">　♡　</span>
+      <h2 class="letter-title">To My Dearest Evan,</h2>
+
+      <p>
+        happy first month anniversary, sayang!
+      </p>
+
+      <p>
+        i'm so, so happy kita bisa sampai di bulan ini bareng-bareng. sometimes i still feel like i'm hallucinating karena ternyata gua beneran bisa pacaran sama lu wkwk. like, out of all the people in this world, somehow i get to be the one who loves you this way. it still feels a lil bit unreal, but i'm genuinely happy that it's you.
+      </p>
+
+      <p>
+        i love you so much, evan. i love it when you joke around with me, when you're being annoying, tengil, menyebalkan, and all those little things you do. gua suka setiap detik yang gua habiskan sama lu. even when you complain about how exhausting your busy days are, or when you tell me about all the annoying things that happened throughout your day. somehow, hal-hal kecil seperti itu bikin gua sangat happy. karena buat gua, knowing that you want to share your day with me means a lot. gua senang bisa jadi salah satu orang yang lu cari buat cerita, tempat lu mengeluh, atau sekadar berbagi hal-hal random. i hope you never feel like you have to keep those things to yourself, because i'd always love to hear them.
+      </p>
+
+      <p>
+        banyak banget memori yang gua simpan selama satu bulan ini, terutama sejak hari pertama kita bertemu. one of the things i'll always remember is the day i fell for you, karena ternyata lu sedikit gila in the most lovable way wkwk. and that one day when i unexpectedly confessed that i loved you, without even planning to, all because of your ridiculous encouragement. lucu kalau dipikir-pikir, ya? sometimes the best things happen when we don't even plan them. and i'm glad that one of those unexpected moments brought me to you.
+      </p>
+
+      <p>
+        gua berjanji akan selalu berusaha buat ada di samping lu dan mencintai lu dengan tulus. gua tau gua bukan orang yang sempurna, but i'll always try to be better, for myself and for us. gua mau terus belajar memahami lu, membahagiakan lu, dan jadi seseorang yang bisa lu andalkan. i don't promise that everything will always be easy, but i promise that i'll keep trying to make things work with you.
+      </p>
+
+	<p>
+	tetaplah jadi evan yang gua kenal, yang manis, tengil, agak nyebelin, manja. please never feel like you have to change the little things that make you yourself. i hope we get to spend many more months together, make more silly memories, discover new things about each other, and grow into something even more beautiful. i want us to keep choosing each other, even on the days when things get a little difficult. and lastly, happy first month to us, sayang.
+	</p>
+	
+	<p>
+	thank you for coming into my life and making it a little more wonderful. gua bersyukur bisa mengenal lu sejauh ini, bisa menyayangi lu, dan punya kesempatan buat jadi bagian dari hari-hari lu. i hope you know that you're deeply loved, appreciated, and cherished.
+	</p>
+
+	<p>
+	kalau suatu hari nanti kita melihat kembali bulan pertama ini, gua harap kita bisa tersenyum dan bilang that this was only the beginning of something beautiful.
+	</p>
+
+      <p class="letter-signoff">
+        here's to more months, more memories, more laughter, and more of us.<br>
+        i love you, evan. always.
+      </p>
+      <p class="letter-signature">With all my love, Gavren.</p>
+    </article>
+  </section>
+
+  <section class="view" id="sound">
+    <span class="eyebrow">Playlist</span>
+    <h2>Songs that remind me <em>of you.</em></h2>
+    <p>Pick one. Maybe you'll know why I chose it.</p>
+
+    <div class="disc"></div>
+    <div class="songs" id="songs"></div>
+
+    <iframe id="player" title="Spotify track" height="152"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"></iframe>
+
+    <p class="small">Choose a song and press play.</p>
+  </section>
+
+  <section class="view" id="forever">
+    <span class="eyebrow">One Last Thing</span>
+    <h2>Let's make it <em>happen.</em></h2>
+    <p id="eclipseHint">Move the moon and bring it closer to the sun.</p>
+
+    <div class="eclipse-stage" id="eclipseStage">
+      <div class="eclipse-orbit"></div>
+      <div class="eclipse-sun"></div>
+      <div class="eclipse-corona"></div>
+      <button id="eclipseMoon" aria-label="Move moon with arrow keys or drag toward the sun"></button>
+    </div>
+
+    <span class="eyebrow" id="eclipseProgress" aria-live="polite">Almost there · 0%</span>
+
+    <div id="eclipseMessage" hidden>
+      <h2>Out of all the people in this world,<br><em>I'm glad I found you.</em></h2>
+
+      <div class="final-actions">
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Memory photo">
+    <button class="pill" id="close">Close ×</button>
+    <img id="bigPhoto" alt="Selected memory">
+    <p id="bigCaption"></p>
+  </div>
+
+  <script>
+// ==============================
+// DOM helper and star field
+// ==============================
+const $ = id => document.getElementById(id);
+for (let i = 0; i < 130; i++) {
+    let s = document.createElement('i');
+    let n = Math.random() * 2.5 + .7;
+    Object.assign(s.style, {
+        left: Math.random() * 100 + '%', top: Math.random() * 100 + '%', width: n + 'px', height: n + 'px', opacity: Math.random() * .7 + .2, animationDelay: -Math.random() * 5 + 's'
+    });
+    $('dust').append(s);
+}
+document.addEventListener('pointermove', e => {
+    document.documentElement.style.setProperty('--x', (e.clientX / innerWidth - .5) * 20 + 'px');
+    document.documentElement.style.setProperty('--y', (e.clientY / innerHeight - .5) * 20 + 'px');
+});
+let visited = new Set();
+function show(id) {
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === id));
+    $('back').classList.toggle('hidden', id === 'opening' || id === 'hub');
+    $('madeForYou').classList.toggle('hidden', id !== 'opening');
+    if (!['opening', 'hub'].includes(id)) {
+        visited.add(id);
+        document.querySelector(`[data-go="${id}"]`)?.classList.add('done');
+        $('progress').textContent = `${visited.size} / 5 stars explored`;
+    }
+    window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+$('back').onclick = () => show('hub');
+let start = 0, raf = 0;
+function tick(t) {
+    let p = Math.min(1, (t - start) / 3000);
+    $('ring').style.strokeDashoffset = 735.13 * (1 - p);
+    $('holdText').textContent = p === 1 ? 'Welcome to our sky' : `Keep holding · ${Math.floor(p * 100)}%`;
+    if (p === 1) {
+        start = 0;
+        $('moonWrap').classList.remove('holding');
+        show('hub');
+    }
+    else
+        raf = requestAnimationFrame(tick);
+}
+function begin() {
+    if (start)
+        return;
+    start = performance.now();
+    $('moonWrap').classList.add('holding');
+    raf = requestAnimationFrame(tick);
+}
+function cancel() {
+    if (!start)
+        return;
+    start = 0;
+    cancelAnimationFrame(raf);
+    $('moonWrap').classList.remove('holding');
+    $('ring').style.strokeDashoffset = 735.13;
+    $('holdText').textContent = 'Hold the moon to enter';
+}
+$('moon').onpointerdown = e => {
+    $('moon').setPointerCapture(e.pointerId);
+    begin();
+};
+$('moon').onpointerup = cancel;
+$('moon').onpointercancel = cancel;
+$('moon').onkeydown = e => {
+    if ([' ', 'Enter'].includes(e.key)) {
+        e.preventDefault();
+        begin();
+    }
+};
+$('moon').onkeyup = cancel;
+$('moon').onblur = cancel;
+// ==============================
+// Moments / edit photo captions here
+// ==============================
+const captions = [
+    'you and i together', "evan's sweet smile", 'caught being lovey-dovey', 'when he gets grumpy', 'partners in crime', 'a little too attached', 'my safest place', 'my heart adores you'
+];
+
+captions.forEach((c, i) => {
+    let b = document.createElement('button');
+    b.className = 'photo glass';
+    b.style.setProperty('--tilt', (i % 2 ? 2 : -2) + 'deg');
+    let img = document.createElement('img');
+    img.src = `photo${i + 1}.jpg`;
+    img.alt = `Photo ${i + 1}`;
+    let s = document.createElement('span');
+    s.textContent = c;
+    b.append(img, s);
+    b.onclick = () => {
+        $('bigPhoto').src = img.src;
+        $('bigCaption').textContent = c;
+        $('modal').classList.add('open');
+        $('close').focus();
+    };
+    $('gallery').append(b);
+});
+$('close').onclick = () => $('modal').classList.remove('open');
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape')
+        $('close').click();
+});
+// ==============================
+// Connect the Stars
+// ==============================
+const pts = [
+    [50, 83], [17, 49], [19, 23], [36, 15], [50, 30], [64, 15], [81, 23], [83, 49], [50, 83]
+];
+let count = 0, drag = false;
+const stars = [];
+pts.slice(0, 8).forEach((p, i) => {
+    let b = document.createElement('button');
+    b.className = 'star';
+    b.style.left = p[0] + '%';
+    b.style.top = p[1] + '%';
+    b.textContent = '✦';
+    b.setAttribute('aria-label', 'Star ' + (i + 1));
+    b.dataset.i = i;
+    b.onclick = () => connect(i);
+    $('board').append(b);
+    stars.push(b);
+});
+function update() {
+    stars.forEach((b, i) => {
+        b.classList.toggle('lit', i < count);
+        b.classList.toggle('next', count < 9 && i === count % 8);
+    });
+    $('lines').setAttribute('points', pts.slice(0, count).map(p => p.join(',')).join(' '));
+    $('starMessage').textContent = count === 9 ? 'Every path leads me back to you. ♡' : `${count} / 9 stars connected`;
+}
+function connect(i) {
+    if (count < 9 && i === count % 8) {
+        count++;
+        update();
+    }
+}
+$('reset').onclick = () => {
+    count = 0;
+    update();
+};
+$('board').addEventListener('pointerdown', e => {
+    if (e.target.classList.contains('star')) {
+        drag = true;
+        connect(+e.target.dataset.i);
+    }
+});
+window.addEventListener('pointerup', () => {
+    drag = false;
+    $('trace').setAttribute('visibility', 'hidden');
+});
+window.addEventListener('pointercancel', () => {
+    drag = false;
+    $('trace').setAttribute('visibility', 'hidden');
+});
+$('board').addEventListener('pointermove', e => {
+    if (!drag || !count || count === 9)
+        return;
+    let r = $('board').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100;
+    let p = pts[count - 1];
+    Object.entries({
+        x1: p[0], y1: p[1], x2: x, y2: y, visibility: 'visible'
+    }).forEach(([k, v]) => $('trace').setAttribute(k, v));
+    let n = pts[count];
+    if (Math.hypot(n[0] - x, n[1] - y) < 6)
+        connect(count % 8);
+});
+update();
+// ==============================
+// Words / crystal message
+// ==============================
+$('capsule').onclick = () => {
+    let open = $('note').classList.toggle('open');
+    $('capsule').classList.toggle('open', open);
+    $('capsule').setAttribute('aria-expanded', open);
+    $('noteHint').textContent = open ? 'A piece of my heart' : 'Touch the crystal to reveal';
+};
+// ==============================
+// Sound / edit Spotify track IDs here
+// ==============================
+const tracks = [{
+        id: '1bYRmNYrXbzbLq1CEBZHRe', label: 'A Piece of You'
+    }, {
+        id: '7BqBn9nzAq8spo5e7cZ0dJ', label: 'Just The Way You Are'
+    }, {
+        id: '5y2ijHECwFYWqcAHKTZgzD', label: 'Risk It All'
+    }];
+function selectTrack(t) {
+    $('player').src = 'https://open.spotify.com/embed/track/' + t.id + '?theme=0';
+}
+tracks.forEach(t => {
+    let b = document.createElement('button');
+    b.className = 'pill';
+    b.textContent = t.label;
+    b.onclick = () => selectTrack(t);
+    $('songs').append(b);
+});
+selectTrack(tracks[0]);
+// ==============================
+// The Perfect Eclipse
+// ==============================
+const es = $('eclipseStage'), em = $('eclipseMoon');
+let ex = 19, ey = 72, done = false, eclipseDrag = null;
+const initialDistance = Math.hypot(31, 29);
+function placeMoon(x, y) {
+    if (done)
+        return;
+    ex = Math.max(0, Math.min(100, x));
+    ey = Math.max(0, Math.min(100, y));
+    let d = Math.hypot(ex - 50, ey - 43);
+    if (d < 4) {
+        done = true;
+        ex = 50;
+        ey = 43;
+        es.classList.add('aligned');
+        $('eclipseProgress').textContent = 'Perfect alignment · 100%';
+        $('eclipseHint').textContent = 'Some things are simply meant to align.';
+        $('eclipseMessage').hidden = false;
+    }
+    else {
+        $('eclipseProgress').textContent = 'Celestial alignment · ' + Math.max(0, Math.min(99, Math.round(100 * (1 - d / initialDistance)))) + '%';
+    }
+    em.style.left = ex + '%';
+    em.style.top = ey + '%';
+}
+em.addEventListener('pointerdown', e => {
+    if (done)
+        return;
+    e.preventDefault();
+    em.setPointerCapture(e.pointerId);
+    let r = es.getBoundingClientRect();
+    eclipseDrag = {
+        id: e.pointerId, x: e.clientX, y: e.clientY, ex, ey, w: r.width, h: r.height
+    };
+});
+em.addEventListener('pointermove', e => {
+    if (eclipseDrag && eclipseDrag.id === e.pointerId)
+        placeMoon(eclipseDrag.ex + (e.clientX - eclipseDrag.x) * 100 / eclipseDrag.w, eclipseDrag.ey + (e.clientY - eclipseDrag.y) * 100 / eclipseDrag.h);
+});
+for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
+    em.addEventListener(event, () => {
+        eclipseDrag = null;
+    });
+em.addEventListener('keydown', e => {
+    let v = {
+        ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2]
+    }[e.key];
+    if (v) {
+        e.preventDefault();
+        placeMoon(ex + v[0], ey + v[1]);
+    }
+});
+function resetEclipse() {
+    done = false;
+    eclipseDrag = null;
+    es.classList.remove('aligned');
+    $('eclipseMessage').hidden = true;
+    $('eclipseHint').textContent = 'Drag the moon until it meets the sun.';
+    placeMoon(19, 72);
+}
+if ($('eclipseReset')) $('eclipseReset').onclick = resetEclipse;
+
+</script>
+</body>
+</html>
